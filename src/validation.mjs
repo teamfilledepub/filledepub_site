@@ -2,11 +2,30 @@ import defaults from './content-defaults.json' with { type: 'json' };
 
 export { defaults };
 const legacyHeroSources = new Set(['/assets/activation-640.webp', '/assets/activation-960.webp', '/assets/activation-1536.webp']);
+const legacyRecruitImage = '/assets/recrutement-960.webp';
+const oldLabels = {
+  'home.promises.01': '03 / NOTRE FAÇON DE FAIRE',
+  'recruit.recruit-hero.01': 'REJOINDRE L’ÉQUIPE',
+  'recruit.recruit-hero.06': 'Présenter mon profil',
+};
 export function resolveConfig(stored = {}) {
   const base = structuredClone(defaults.config);
   const config = { ...base, ...stored, texts: { ...base.texts, ...stored.texts }, images: { ...base.images, ...stored.images } };
   // Upgrade only the supplied stock image; preserve any image uploaded by the owner.
   if (legacyHeroSources.has(config.images.hero?.src)) config.images.hero = { ...config.images.hero, src: base.images.hero.src };
+  if ((stored.contentVersion ?? 0) < 4) {
+    // Upgrade old defaults once, without overriding edited copy or uploaded images.
+    for (const [key, previous] of Object.entries(oldLabels)) {
+      if (config.texts[key] === previous) config.texts[key] = base.texts[key];
+    }
+    if (config.images.recruitHero?.src === legacyRecruitImage) config.images.recruitHero = base.images.recruitHero;
+    const canal = base.clients.find(item => item.src === '/assets/client-canal-plus.png');
+    if (canal && Array.isArray(config.clients) && config.clients.length < 36 &&
+        !config.clients.some(item => item?.src === canal.src || /^\s*canal\s*\+\s*$/i.test(item?.alt))) {
+      config.clients = [...config.clients, canal];
+    }
+    config.contentVersion = base.contentVersion;
+  }
   return config;
 }
 export const fonts = {
@@ -53,12 +72,13 @@ export function validateContact(body) {
   data.consentVersion = '2026-10-01';
   return data;
 }
-const staticSources = new Set([...Object.values(defaults.config.images).map(i => i.src), ...defaults.config.clients.map(i => i.src), ...legacyHeroSources]);
+const staticSources = new Set([...Object.values(defaults.config.images).map(i => i.src), ...defaults.config.clients.map(i => i.src), ...legacyHeroSources, legacyRecruitImage]);
 export function validateConfig(input) {
   if (!input || typeof input !== 'object' || !input.texts || !input.theme || !input.images) throw new HttpError(400, 'Configuration incomplète.');
   const contactEmail=plain(input.contactEmail ?? defaults.config.contactEmail,160,'E-mail de contact',true);
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail))throw new HttpError(400,'E-mail de contact invalide.');
-  const config = { texts: {}, theme: {}, images: {}, clients: [], gallery: [], contactEmail };
+  input = resolveConfig(input);
+  const config = { contentVersion: defaults.config.contentVersion, texts: {}, theme: {}, images: {}, clients: [], gallery: [], contactEmail };
   for (const field of defaults.fields) config.texts[field.key] = plain(input.texts[field.key] ?? defaults.config.texts[field.key], field.maxLength, field.label, true);
   for (const key of ['yellow', 'ink', 'pink', 'blue', 'muted', 'white']) {
     if (!/^#[a-f\d]{6}$/i.test(input.theme[key] || '')) throw new HttpError(400, 'Une couleur doit être au format #RRGGBB.');
@@ -72,8 +92,7 @@ export function validateConfig(input) {
     if (!item || typeof item.src !== 'string' || !(staticSources.has(item.src) || /^\/media\/[a-f0-9-]{36}$/.test(item.src))) throw new HttpError(400, 'Choisissez une image de la médiathèque.');
     return { src: item.src, alt: plain(item.alt, 250, 'Description de l’image', true), width: Number.isInteger(item.width) && item.width > 0 && item.width <= 10000 ? item.width : 1200, height: Number.isInteger(item.height) && item.height > 0 && item.height <= 10000 ? item.height : 800 };
   };
-  const images = resolveConfig(input).images;
-  for (const key of Object.keys(defaults.config.images)) config.images[key] = image(images[key]);
+  for (const key of Object.keys(defaults.config.images)) config.images[key] = image(input.images[key]);
   for (const [key, limit] of [['clients', 36], ['gallery', 30]]) {
     if (!Array.isArray(input[key]) || input[key].length > limit) throw new HttpError(400, `Nombre d’images trop élevé (${limit} maximum).`);
     config[key] = input[key].map(image);

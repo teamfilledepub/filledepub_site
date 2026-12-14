@@ -457,9 +457,9 @@
     },
     {
       "key": "home.promises.01",
-      "label": "03 / NOTRE FAÇON DE FAIRE",
+      "label": "NOTRE FAÇON DE FAIRE",
       "group": "Accueil · promises",
-      "defaultValue": "03 / NOTRE FAÇON DE FAIRE",
+      "defaultValue": "NOTRE FAÇON DE FAIRE",
       "maxLength": 1200
     },
     {
@@ -667,9 +667,9 @@
     },
     {
       "key": "recruit.recruit-hero.01",
-      "label": "REJOINDRE L’ÉQUIPE",
+      "label": "03 / REJOINDRE L’ÉQUIPE",
       "group": "Recrutement · recruit-hero",
-      "defaultValue": "REJOINDRE L’ÉQUIPE",
+      "defaultValue": "03 / REJOINDRE L’ÉQUIPE",
       "maxLength": 1200
     },
     {
@@ -702,9 +702,9 @@
     },
     {
       "key": "recruit.recruit-hero.06",
-      "label": "Présenter mon profil",
+      "label": "Postuler",
       "group": "Recrutement · recruit-hero",
-      "defaultValue": "Présenter mon profil",
+      "defaultValue": "Postuler",
       "maxLength": 1200
     },
     {
@@ -887,7 +887,7 @@
       "home.prestations.36": "Gestion de projet",
       "home.prestations.37": "Bilan & reporting",
       "home.prestations.38": "Parlons de votre animation",
-      "home.promises.01": "03 / NOTRE FAÇON DE FAIRE",
+      "home.promises.01": "NOTRE FAÇON DE FAIRE",
       "home.promises.02": "DU FUN DANS L’ANIMATION.",
       "home.promises.03": "DU SÉRIEUX",
       "home.promises.04": "DANS L’EXÉCUTION.",
@@ -917,10 +917,10 @@
       "footer.privacy": "Confidentialité",
       "footer.top": "Retour en haut",
       "recruit.navigation.01": "Aller au contenu",
-      "recruit.recruit-hero.01": "REJOINDRE L’ÉQUIPE",
+      "recruit.recruit-hero.01": "03 / REJOINDRE L’ÉQUIPE",
       "recruit.recruit-hero.03": "DE L’ÉNERGIE.",
       "recruit.recruit-hero.04": "VOUS, SUR LE TERRAIN.",
-      "recruit.recruit-hero.06": "Présenter mon profil",
+      "recruit.recruit-hero.06": "Postuler",
       "recruit.section-wrap.02": "VOTRE ÉNERGIE",
       "recruit.section-wrap.03": "FAIT LA DIFFÉRENCE.",
       "recruit.section-wrap.05": "Créer le contact.",
@@ -970,10 +970,10 @@
         "height": 709
       },
       "recruitHero": {
-        "src": "/assets/recrutement-960.webp",
-        "alt": "Illustration d’un animateur commercial présentant une activité à des visiteurs sur un stand.",
-        "width": 1536,
-        "height": 1024
+        "src": "/assets/equipe-960.webp",
+        "alt": "Un animateur en costume blanc échange avec une visiteuse dans une galerie commerciale.",
+        "width": 960,
+        "height": 1280
       }
     },
     "clients": [
@@ -994,9 +994,16 @@
         "alt": "Ekhaya Home Deco",
         "width": 225,
         "height": 225
+      },
+      {
+        "src": "/assets/client-canal-plus.png",
+        "alt": "CANAL+",
+        "width": 780,
+        "height": 142
       }
     ],
     "gallery": [],
-    "contactEmail": "allo@filledepub.com"
+    "contactEmail": "allo@filledepub.com",
+    "contentVersion": 4
   }
 }

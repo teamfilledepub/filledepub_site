@@ -19,13 +19,31 @@ test('Volume 3 upgrades saved stock assets while preserving owner content and ol
   saved.theme.yellow = '#ffd700';
   const upgraded = resolveConfig(saved);
   assert.equal(upgraded.images.hero.src, '/assets/activation-logo.svg');
-  assert.equal(upgraded.images.recruitHero.src, '/assets/recrutement-960.webp');
+  assert.equal(upgraded.images.recruitHero.src, '/assets/equipe-960.webp');
   assert.equal(upgraded.texts['nav.agency'], 'Notre agence');
   assert.equal(upgraded.theme.yellow, '#ffd700');
   assert.equal(validateConfig(saved).images.recruitHero.src, upgraded.images.recruitHero.src);
   saved.images.hero.src = '/media/11111111-1111-4111-8111-111111111111';
   assert.equal(resolveConfig(saved).images.hero.src, saved.images.hero.src);
   assert.equal(validateContact({...candidate(), profile:'Freelance'}).profile, 'Indépendant');
+});
+
+test('Volume 4 updates the original recruitment page once and respects later edits', () => {
+  const saved = structuredClone(defaults.config);
+  delete saved.contentVersion;
+  saved.images.recruitHero.src = '/assets/recrutement-960.webp';
+  saved.clients = saved.clients.filter(item => item.alt !== 'CANAL+');
+  saved.texts['recruit.recruit-hero.06'] = 'Présenter mon profil';
+  saved.texts['home.promises.01'] = 'Nos engagements';
+  const upgraded = validateConfig(saved);
+  assert.equal(upgraded.images.recruitHero.src, '/assets/equipe-960.webp');
+  assert.equal(upgraded.texts['recruit.recruit-hero.06'], 'Postuler');
+  assert.equal(upgraded.texts['home.promises.01'], 'Nos engagements');
+  assert.equal(upgraded.clients.filter(item => item.alt === 'CANAL+').length, 1);
+  upgraded.clients = saved.clients;
+  assert.deepEqual(resolveConfig(validateConfig(upgraded)).clients, saved.clients);
+  saved.images.recruitHero.src = '/media/11111111-1111-4111-8111-111111111111';
+  assert.equal(resolveConfig(saved).images.recruitHero.src, saved.images.recruitHero.src);
 });
 
 test('Contact storage, authentication, publication and image isolation', async t => {

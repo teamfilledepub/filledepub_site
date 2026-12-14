@@ -37,12 +37,13 @@
   function availableImages() {
     const originals = [
       {src:'/assets/activation-logo.svg',name:'Accueil — logo officiel',width:1536,height:1024},
-      {src:'/assets/recrutement-960.webp',name:'Recrutement — animateur commercial',width:1536,height:1024},
+      {src:'/assets/equipe-960.webp',name:'Recrutement — animation en galerie commerciale',width:960,height:1280},
       {src:'/assets/logo-fille-de-pub-noir.svg',name:'Logo Fille de Pub noir',width:2094,height:709},
       {src:'/assets/logo-fille-de-pub-blanc.svg',name:'Logo Fille de Pub blanc',width:2094,height:709},
       {src:'/assets/client-sos-pc-mobile.webp',name:'SOS PC Mobile',width:447,height:447},
       {src:'/assets/client-croque-moi.webp',name:'Croque & Moi',width:661,height:246},
-      {src:'/assets/client-ekhaya.webp',name:'Ekhaya Home Deco',width:225,height:225}
+      {src:'/assets/client-ekhaya.webp',name:'Ekhaya Home Deco',width:225,height:225},
+      {src:'/assets/client-canal-plus.png',name:'CANAL+',width:780,height:142}
     ];
     return originals.concat(state.media.map(m => ({...m,src:'/media/'+m.id,width:m.width||1200,height:m.height||800})));
   }
